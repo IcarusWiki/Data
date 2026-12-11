@@ -493,7 +493,9 @@ def resolve_processors(pak_path: str, rules: dict[str, Any]) -> list[dict[str, A
 def build_finalizer_include(
     consumers: dict[str, Any],
     scheduled_artifacts_by_consumer: dict[str, set[str]],
+    scheduled_paks_by_artifact: dict[tuple[str, str], set[str]] | None = None,
 ) -> list[dict[str, Any]]:
+    scheduled_paks_by_artifact = scheduled_paks_by_artifact or {}
     include: list[dict[str, Any]] = []
     for consumer in consumers["consumers"]:
         scheduled_artifacts = scheduled_artifacts_by_consumer.get(consumer["id"], set())
@@ -502,6 +504,18 @@ def build_finalizer_include(
         for finalizer in consumer["finalizers"]:
             if not any(artifact_id in scheduled_artifacts for artifact_id in finalizer["artifact_ids"]):
                 continue
+            # Every pak that runs a processor for one of this finalizer's artifacts. The
+            # finalizer refuses to run unless all of them finished (see
+            # prepare_consumer_finalizer_artifacts.py), so a failed pak job can't look
+            # like a pak with nothing in it.
+            expected_paks = sorted(
+                set().union(
+                    *(
+                        scheduled_paks_by_artifact.get((consumer["id"], artifact_id), set())
+                        for artifact_id in finalizer["artifact_ids"]
+                    )
+                )
+            )
             include.append(
                 {
                     "consumer_id": consumer["id"],
@@ -520,6 +534,10 @@ def build_finalizer_include(
                         separators=(",", ":"),
                     ),
                     "finalizer_commit_message": finalizer["commit_message"],
+                    "finalizer_expected_paks_json": json.dumps(
+                        expected_paks,
+                        separators=(",", ":"),
+                    ),
                 }
             )
     return include
@@ -535,6 +553,7 @@ def build_matrices(
     scheduled_artifacts_by_consumer: dict[str, set[str]] = {
         consumer["id"]: set() for consumer in consumers["consumers"]
     }
+    scheduled_paks_by_artifact: dict[tuple[str, str], set[str]] = {}
 
     for pak_path in discovered_paks:
         processors = resolve_processors(pak_path, rules)
@@ -555,8 +574,15 @@ def build_matrices(
         for processor in processors:
             if processor["consumer_id"] and processor["artifact_id"]:
                 scheduled_artifacts_by_consumer[processor["consumer_id"]].add(processor["artifact_id"])
+                scheduled_paks_by_artifact.setdefault(
+                    (processor["consumer_id"], processor["artifact_id"]), set()
+                ).add(pak_slug)
 
-    finalizer_include = build_finalizer_include(consumers, scheduled_artifacts_by_consumer)
+    finalizer_include = build_finalizer_include(
+        consumers,
+        scheduled_artifacts_by_consumer,
+        scheduled_paks_by_artifact,
+    )
 
     return {
         "pak_include": pak_include,

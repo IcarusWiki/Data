@@ -37,12 +37,18 @@ runs:
         TOOL_DIR="$RUNNER_TEMP_UNIX/steam-tools"
         mkdir -p "$TOOL_DIR"
 
-        curl -sSL "https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_${DD_VERSION}/DepotDownloader-windows-x64.zip" \
+        curl -fsSL "https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_${DD_VERSION}/DepotDownloader-windows-x64.zip" \
           -o "$TOOL_DIR/depotdownloader.zip"
-        unzip -o "$TOOL_DIR/depotdownloader.zip" -d "$TOOL_DIR"
+        # Not `unzip`: Git Bash on the Windows runner images doesn't reliably ship it
+        # (missing from win25-vs2026/20261207.335, actions/runner-images#15504).
+        DD_ZIP_WIN="$(cygpath -w "$TOOL_DIR/depotdownloader.zip")"
+        TOOL_DIR_WIN="$(cygpath -w "$TOOL_DIR")"
+        pwsh -NoProfile -NonInteractive -Command \
+          "\$ErrorActionPreference = 'Stop'; Expand-Archive -LiteralPath '$DD_ZIP_WIN' -DestinationPath '$TOOL_DIR_WIN' -Force"
         rm -f "$TOOL_DIR/depotdownloader.zip"
+        test -f "$TOOL_DIR/DepotDownloader.exe" || { echo "::error::DepotDownloader.exe missing after extraction"; ls -la "$TOOL_DIR"; exit 1; }
 
-        curl -sSL "https://github.com/dyc3/steamguard-cli/releases/download/v${STEAMGUARD_VERSION}/steamguard.exe" \
+        curl -fsSL "https://github.com/dyc3/steamguard-cli/releases/download/v${STEAMGUARD_VERSION}/steamguard.exe" \
           -o "$TOOL_DIR/steamguard.exe"
         chmod +x "$TOOL_DIR/steamguard.exe"
 
