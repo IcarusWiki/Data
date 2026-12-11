@@ -67,8 +67,11 @@ targeted:
 
   - id: asset-sync
     include_globs:
-      # Every Assets/2DArt/UI texture lives in this pak.
+      # The paks that hold Assets/2DArt/UI. Build 27305688 (2026-12-11) moved 660 of
+      # them from s20 to s21. If a build moves them again, AssetSync's finalizer sends
+      # the "removals" to review instead of marking them historical.
       - Icarus/Content/Paks/pakchunk0_s20-WindowsNoEditor.pak
+      - Icarus/Content/Paks/pakchunk0_s21-WindowsNoEditor.pak
     processors:
       - id: asset-sync-detect
         repo: IcarusWiki/AssetSync
