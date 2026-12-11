@@ -482,6 +482,36 @@ def run_processors(
             label=f"processor {processor['id']}",
         )
 
+    # Every processor succeeded. Finalizers check for this marker so a pak whose job
+    # failed is reported as missing instead of being read as "nothing in this pak".
+    write_completion_marker(pak_artifact_base, pak_path=pak_path, processors=processors)
+
+
+COMPLETION_MARKER = "_complete.json"
+
+
+def write_completion_marker(
+    pak_artifact_base: Path,
+    *,
+    pak_path: str,
+    processors: list[dict[str, Any]],
+) -> None:
+    marker = {
+        "pak_path": pak_path,
+        "processors": [processor["id"] for processor in processors],
+        "artifacts": sorted(
+            {
+                f"{processor['consumer_id']}/{processor['artifact_id']}"
+                for processor in processors
+                if processor["consumer_id"] and processor["artifact_id"]
+            }
+        ),
+    }
+    (pak_artifact_base / COMPLETION_MARKER).write_text(
+        json.dumps(marker, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
 
 def main() -> None:
     args = parse_args()

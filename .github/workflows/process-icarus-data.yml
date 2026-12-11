@@ -575,11 +575,13 @@ jobs:
         id: prepare_artifacts
         env:
           ARTIFACT_IDS_JSON: ${{ matrix.finalizer_artifact_ids_json }}
+          EXPECTED_PAKS_JSON: ${{ matrix.finalizer_expected_paks_json }}
         run: |
           python Data/scripts/prepare_consumer_finalizer_artifacts.py \
             --download-root consumer-artifacts/ \
             --consumer-id "${{ matrix.consumer_id }}" \
             --artifact-ids-json "$ARTIFACT_IDS_JSON" \
+            --expected-paks-json "$EXPECTED_PAKS_JSON" \
             --out-root finalizer-artifacts/ \
             --github-output "$GITHUB_OUTPUT"
 
