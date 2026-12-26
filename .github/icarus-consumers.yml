@@ -9,11 +9,14 @@ consumers:
       - id: plant-maps
         artifact_ids:
           - plant-map-partials
+          - resource-map-partials
         workdir: .
-        command: python consumerScripts/merge_plant_maps.py --partials-dir "$ICARUS_FINALIZER_ARTIFACT_DIR/plant-map-partials" --data-root "$ICARUS_DATA_REPO_DIR" --out-dir plantMaps
+        command: python consumerScripts/merge_plant_maps.py --partials-dir "$ICARUS_FINALIZER_ARTIFACT_DIR/plant-map-partials" --data-root "$ICARUS_DATA_REPO_DIR" --out-dir plantMaps && python consumerScripts/build_map_data.py --artifact-dir "$ICARUS_FINALIZER_ARTIFACT_DIR" --data-root "$ICARUS_DATA_REPO_DIR"
         commit_paths:
           - plantMaps/
-        commit_message: Update plant maps
+          - generated/
+          - mapData/marker-ids.json
+        commit_message: Update map data
 
   - id: assetsync
     repo: IcarusWiki/AssetSync

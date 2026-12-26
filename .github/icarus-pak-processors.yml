@@ -64,6 +64,14 @@ targeted:
         consumer_id: datamaps
         artifact_id: plant-map-partials
         timeout_minutes: 30
+      - id: resource-map-extract
+        repo: IcarusWiki/DataMaps
+        ref: main
+        workdir: consumerScripts
+        command: python extract_resource_partials.py --data-root "$GITHUB_WORKSPACE"
+        consumer_id: datamaps
+        artifact_id: resource-map-partials
+        timeout_minutes: 30
 
   - id: asset-sync
     include_globs:
