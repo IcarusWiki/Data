@@ -55,6 +55,8 @@ targeted:
       - Icarus/Content/Paks/pakchunk0_s29-WindowsNoEditor.pak
       - Icarus/Content/Paks/pakchunk0_s30-WindowsNoEditor.pak
       - Icarus/Content/Paks/pakchunk0_s31-WindowsNoEditor.pak
+      # Cave templates; the map paks above only name them
+      - Icarus/Content/Paks/pakchunk0_s33-WindowsNoEditor.pak
     processors:
       - id: plant-map-extract
         repo: IcarusWiki/DataMaps
