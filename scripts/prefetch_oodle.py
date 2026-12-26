@@ -24,22 +24,21 @@ def main() -> int:
     parser.add_argument("--delay", type=float, default=5.0, help="Seconds before the first retry; doubles each time.")
     args = parser.parse_args()
 
-    try:
-        # Only the downloader module: it does not load the DLL or import the pak reader.
-        from pyuepak.oodle import OODLE_PLATFORM, fetch_oodle
-    except Exception as exc:  # noqa: BLE001
-        print(f"::error::Unable to import pyuepak.oodle: {exc}", file=sys.stderr)
-        return 1
-
     delay = args.delay
     for attempt in range(1, args.attempts + 1):
         try:
+            # Importing any part of pyuepak already downloads the library, so the import is retried too.
+            from pyuepak.oodle import fetch_oodle
+
             path = fetch_oodle()  # no-op if the file is already cached; verifies the SHA-256 otherwise
+        except ImportError as exc:
+            print(f"::error::Unable to import pyuepak.oodle: {exc}", file=sys.stderr)
+            return 1
         except Exception as exc:  # noqa: BLE001
             if attempt == args.attempts:
-                print(f"::error::Fetching {OODLE_PLATFORM.name} failed after {attempt} attempts: {exc}", file=sys.stderr)
+                print(f"::error::Fetching the Oodle library failed after {attempt} attempts: {exc}", file=sys.stderr)
                 return 1
-            print(f"::warning::Fetching {OODLE_PLATFORM.name} failed (attempt {attempt}/{args.attempts}): {exc}; retrying in {delay:.0f}s")
+            print(f"::warning::Fetching the Oodle library failed (attempt {attempt}/{args.attempts}): {exc}; retrying in {delay:.0f}s")
             time.sleep(delay)
             delay *= 2
             continue
