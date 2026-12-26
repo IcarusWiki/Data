@@ -78,7 +78,7 @@ processed transiently:
    defined in [.github/icarus-consumers.yml](.github/icarus-consumers.yml)
    run. Each finalizer checks out its consumer repo, downloads all the
    partial artifacts the per-pak processors produced, runs a merge command
-   in the consumer repo (e.g. `merge_plant_maps.py`), and commits the
+   in the consumer repo (e.g. `build_map_data.py`), and commits the
    final result to the consumer repo.
 
 The split lets a consumer like DataMaps stitch together output from many
