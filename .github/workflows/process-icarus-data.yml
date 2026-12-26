@@ -26,6 +26,7 @@ permissions:
 
 env:
   DD_VERSION: "3.4.0"
+  PYUEPAK_VERSION: "0.2.6.2"
   STEAMGUARD_VERSION: "0.17.1"
   STEAM_APP_ID: "1149460"
   STEAM_DEPOT_ID: "1149461"
@@ -36,7 +37,7 @@ env:
 jobs:
   download-and-publish:
     runs-on: windows-latest   # Windows for Oodle DLL compatibility with pyuepak
-    timeout-minutes: 9        # Hard cap for the entire job
+    timeout-minutes: 14       # Hard cap for the entire job
     outputs:
       ingamefiles_changed: ${{ steps.dispatch_state.outputs.ingamefiles_changed }}
       published_sha: ${{ steps.dispatch_state.outputs.published_sha }}
@@ -64,12 +65,21 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install \
-            pyuepak==0.2.6.2 \
+            "pyuepak==$PYUEPAK_VERSION" \
             cryptography==46.0.6
 
+      # One download serves all jobs, because its server is overloaded at times. Without the cache, the next step downloads.
+      - name: Restore Oodle library from cache
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/oodle
+          key: oodle-windows-pyuepak-${{ env.PYUEPAK_VERSION }}
+
       - name: Prefetch Oodle library
-        timeout-minutes: 3
-        run: python scripts/prefetch_oodle.py
+        timeout-minutes: 7 # retries wait up to 5.25 minutes
+        run: python scripts/prefetch_oodle.py --cache-dir "$RUNNER_TEMP/oodle"
 
       - name: Setup Steam tools
         id: steamtools
@@ -431,13 +441,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install \
-            pyuepak==0.2.6.2 \
+            "pyuepak==$PYUEPAK_VERSION" \
             cryptography==46.0.6 \
             pyyaml==6.0.3
 
+      # One download serves all jobs, because its server is overloaded at times. Without the cache, the next step downloads.
+      - name: Restore Oodle library from cache
+        timeout-minutes: 1
+        continue-on-error: true
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/oodle
+          key: oodle-windows-pyuepak-${{ env.PYUEPAK_VERSION }}
+
       - name: Prefetch Oodle library
-        timeout-minutes: 5
-        run: python scripts/prefetch_oodle.py
+        timeout-minutes: 7 # retries wait up to 5.25 minutes
+        run: python scripts/prefetch_oodle.py --cache-dir "$RUNNER_TEMP/oodle"
 
       - name: Set up .NET (for Ue4Export)
         timeout-minutes: 5
