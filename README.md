@@ -48,7 +48,7 @@ two distinct stages.
 extracts everything into [InGameFiles/](InGameFiles/), and commits the diff.
 If anything actually changed, it then fires a `repository_dispatch` event
 (`icarus-updated`) at consumer repos like
-[IcarusWiki/TreeUI](https://github.com/IcarusWiki/TreeUI) with the new
+[IcarusWiki/WikiCode](https://github.com/IcarusWiki/WikiCode) with the new
 commit SHA, so they can pull the fresh data and rebuild their own artifacts
 on their own schedule.
 

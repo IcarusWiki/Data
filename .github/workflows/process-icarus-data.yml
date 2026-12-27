@@ -267,7 +267,7 @@ jobs:
           GH_TOKEN: ${{ secrets.ORG_PAT }}
         run: |
           REPOS=(
-            "TreeUI"
+            "WikiCode"
             "AssetSync"
           )
 
