@@ -1065,8 +1065,9 @@
             "GrantedStats": {
                 "(Value=\"BaseBackpackSlots_+\")": 8,
                 "(Value=\"BaseWeightCapacity_+\")": 15,
-                "(Value=\"BaseAnimalThreatModifier_+%\")": -20,
-                "(Value=\"BaseCrouchSpeed_+%\")": 15
+                "(Value=\"BaseOreCarryWeight_+%\")": -15,
+                "(Value=\"BaseWoodCarryWeight_+%\")": -15,
+                "(Value=\"BaseBuildableCarryWeight_+%\")": -15
             },
             "bBindToAllInventoryUpdates": false
         },
@@ -1076,7 +1077,10 @@
             "GrantedStats": {
                 "(Value=\"BaseBackpackSlots_+\")": 12,
                 "(Value=\"BaseWeightCapacity_+\")": 20,
-                "(Value=\"BaseMovementSpeed_+%\")": 15
+                "(Value=\"BaseOreCarryWeight_+%\")": -20,
+                "(Value=\"BaseWoodCarryWeight_+%\")": -20,
+                "(Value=\"BaseBuildableCarryWeight_+%\")": -20,
+                "(Value=\"BaseOverencumberedPenalty_+%\")": -50
             },
             "bBindToAllInventoryUpdates": false
         },

@@ -4105,7 +4105,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_A.SM_DCO_Vase_A",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_B",
@@ -4114,7 +4115,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_B.SM_DCO_Vase_B",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_C",
@@ -4123,7 +4125,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_C.SM_DCO_Vase_C",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_D",
@@ -4132,7 +4135,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_D.SM_DCO_Vase_D",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_E",
@@ -4141,7 +4145,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_E.SM_DCO_Vase_E",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_F",
@@ -4150,7 +4155,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_F.SM_DCO_Vase_F",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_G",
@@ -4159,7 +4165,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_G.SM_DCO_Vase_G",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_H",
@@ -4168,7 +4175,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_H.SM_DCO_Vase_H",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Clay_Vase_I",
@@ -4177,7 +4185,8 @@
             "PreviewStaticMesh": "/Game/ASS/DCO/Vases/SM_DCO_Vase_I.SM_DCO_Vase_I",
             "DeployedSound": "/Game/FMOD/Events/SFX/D_Deployables/SFX_DEP_GENERIC.SFX_DEP_GENERIC",
             "SnapToSurfaceNormal": false,
-            "bCanAffectNavigation": false
+            "bCanAffectNavigation": false,
+            "MaxRestackingAmount": 2
         },
         {
             "Name": "Geode_Cut_Copper_A",

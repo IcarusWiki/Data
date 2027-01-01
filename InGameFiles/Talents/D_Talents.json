@@ -75927,6 +75927,54 @@
             ]
         },
         {
+            "Name": "T4_Backpack",
+            "ExtraData": {
+                "RowName": "Item_T4_Backpack",
+                "DataTableName": "D_Itemable"
+            },
+            "TalentTree": {
+                "RowName": "Blueprint_T4_Fabricator"
+            },
+            "Position": {
+                "X": 11300,
+                "Y": 850
+            },
+            "Size": {
+                "X": 184,
+                "Y": 184
+            },
+            "RequiredTalents": [
+                {
+                    "RowName": "Electric_Armour_Bench",
+                    "DataTableName": "D_Talents"
+                }
+            ]
+        },
+        {
+            "Name": "T5_Backpack",
+            "ExtraData": {
+                "RowName": "Item_T5_Backpack",
+                "DataTableName": "D_Itemable"
+            },
+            "TalentTree": {
+                "RowName": "Blueprint_T5_Manufacturer"
+            },
+            "Position": {
+                "X": 4900,
+                "Y": 300
+            },
+            "Size": {
+                "X": 184,
+                "Y": 184
+            },
+            "RequiredTalents": [
+                {
+                    "RowName": "Polymerizer",
+                    "DataTableName": "D_Talents"
+                }
+            ]
+        },
+        {
             "Name": "Workshop_Oxite_Dissolver_Printed",
             "ExtraData": {
                 "RowName": "Meta_Oxite_Dissolver_Printed",

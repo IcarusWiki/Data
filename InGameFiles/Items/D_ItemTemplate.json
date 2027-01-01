@@ -26575,6 +26575,18 @@
             }
         },
         {
+            "Name": "T4_Backpack",
+            "ItemStaticData": {
+                "RowName": "T4_Backpack"
+            }
+        },
+        {
+            "Name": "T5_Backpack",
+            "ItemStaticData": {
+                "RowName": "T5_Backpack"
+            }
+        },
+        {
             "Name": "T2_Launcher",
             "ItemStaticData": {
                 "RowName": "T2_Launcher"

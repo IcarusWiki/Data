@@ -238874,6 +238874,138 @@
             }
         },
         {
+            "Name": "T4_Backpack",
+            "Meshable": {
+                "RowName": "Mesh_T4_Backpack"
+            },
+            "Itemable": {
+                "RowName": "Item_T4_Backpack"
+            },
+            "Interactable": {
+                "RowName": "Item"
+            },
+            "Equippable": {
+                "RowName": "T4_Backpack"
+            },
+            "Highlightable": {
+                "RowName": "Generic"
+            },
+            "Armour": {
+                "RowName": "T4_Backpack"
+            },
+            "Durable": {
+                "RowName": "T4_Backpack"
+            },
+            "Decayable": {
+                "RowName": "Decay_General"
+            },
+            "Audio": {
+                "RowName": "Backpack"
+            },
+            "Manual_Tags": {
+                "GameplayTags": [
+                    {
+                        "TagName": "Item.Backpack"
+                    }
+                ]
+            },
+            "Generated_Tags": {
+                "GameplayTags": [
+                    {
+                        "TagName": "Item.Backpack"
+                    },
+                    {
+                        "TagName": "Traits.Meshable"
+                    },
+                    {
+                        "TagName": "Traits.Itemable"
+                    },
+                    {
+                        "TagName": "Traits.Interactable"
+                    },
+                    {
+                        "TagName": "Traits.Equippable"
+                    },
+                    {
+                        "TagName": "Traits.Highlightable"
+                    },
+                    {
+                        "TagName": "Traits.Armour"
+                    },
+                    {
+                        "TagName": "Traits.Durable"
+                    }
+                ],
+                "ParentTags": []
+            }
+        },
+        {
+            "Name": "T5_Backpack",
+            "Meshable": {
+                "RowName": "Mesh_T5_Backpack"
+            },
+            "Itemable": {
+                "RowName": "Item_T5_Backpack"
+            },
+            "Interactable": {
+                "RowName": "Item"
+            },
+            "Equippable": {
+                "RowName": "T5_Backpack"
+            },
+            "Highlightable": {
+                "RowName": "Generic"
+            },
+            "Armour": {
+                "RowName": "T5_Backpack"
+            },
+            "Durable": {
+                "RowName": "T5_Backpack"
+            },
+            "Decayable": {
+                "RowName": "Decay_General"
+            },
+            "Audio": {
+                "RowName": "Backpack"
+            },
+            "Manual_Tags": {
+                "GameplayTags": [
+                    {
+                        "TagName": "Item.Backpack"
+                    }
+                ]
+            },
+            "Generated_Tags": {
+                "GameplayTags": [
+                    {
+                        "TagName": "Item.Backpack"
+                    },
+                    {
+                        "TagName": "Traits.Meshable"
+                    },
+                    {
+                        "TagName": "Traits.Itemable"
+                    },
+                    {
+                        "TagName": "Traits.Interactable"
+                    },
+                    {
+                        "TagName": "Traits.Equippable"
+                    },
+                    {
+                        "TagName": "Traits.Highlightable"
+                    },
+                    {
+                        "TagName": "Traits.Armour"
+                    },
+                    {
+                        "TagName": "Traits.Durable"
+                    }
+                ],
+                "ParentTags": []
+            }
+        },
+        {
             "Name": "Fertility_Serum_Tusker",
             "Meshable": {
                 "RowName": "Mesh_Generic_Food"

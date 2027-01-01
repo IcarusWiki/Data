@@ -121913,6 +121913,113 @@
             }
         },
         {
+            "Name": "T4_Backpack",
+            "Requirement": {
+                "RowName": "T4_Backpack"
+            },
+            "RequiredMillijoules": 150000,
+            "RecipeSets": [
+                {
+                    "RowName": "Electric_Armor_Bench",
+                    "DataTableName": "D_RecipeSets"
+                }
+            ],
+            "Inputs": [
+                {
+                    "Element": {
+                        "RowName": "Advanced_Leather",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 12
+                },
+                {
+                    "Element": {
+                        "RowName": "Composites",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 20
+                },
+                {
+                    "Element": {
+                        "RowName": "Carbon_Fiber",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 10
+                },
+                {
+                    "Element": {
+                        "RowName": "Paints",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 20
+                }
+            ],
+            "Outputs": [
+                {
+                    "Element": {
+                        "RowName": "T4_Backpack",
+                        "DataTableName": "D_ItemTemplate"
+                    },
+                    "Count": 1,
+                    "DynamicProperties": [],
+                    "Alterations": []
+                }
+            ],
+            "Audio": {
+                "RowName": "ArmorBench"
+            }
+        },
+        {
+            "Name": "T5_Backpack",
+            "Requirement": {
+                "RowName": "T5_Backpack"
+            },
+            "RequiredMillijoules": 200000,
+            "RecipeSets": [
+                {
+                    "RowName": "Electric_Armor_Bench",
+                    "DataTableName": "D_RecipeSets"
+                }
+            ],
+            "Inputs": [
+                {
+                    "Element": {
+                        "RowName": "Synthetics",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 60
+                },
+                {
+                    "Element": {
+                        "RowName": "Platinum_Weave",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 30
+                },
+                {
+                    "Element": {
+                        "RowName": "Composites",
+                        "DataTableName": "D_ItemsStatic"
+                    },
+                    "Count": 20
+                }
+            ],
+            "Outputs": [
+                {
+                    "Element": {
+                        "RowName": "T5_Backpack",
+                        "DataTableName": "D_ItemTemplate"
+                    },
+                    "Count": 1,
+                    "DynamicProperties": [],
+                    "Alterations": []
+                }
+            ],
+            "Audio": {
+                "RowName": "ArmorBench"
+            }
+        },
+        {
             "Name": "T3_Weapon_Rack_Single",
             "Requirement": {
                 "RowName": "T3_Weapon_Rack"
